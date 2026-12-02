@@ -2,7 +2,7 @@
 
 Pick one kind, then follow its guide (and template when present). Use **default** when none of the others fit.
 
-Shared (all types): [../shared/summary-view.md](../shared/summary-view.md), [../shared/merge-danger.md](../shared/merge-danger.md).
+Shared (all types): [../shared/summary-view.md](../shared/summary-view.md), [../shared/merge-danger.md](../shared/merge-danger.md). UI PRs also follow [../shared/pr-images.md](../shared/pr-images.md).
 
 | Type | Guide | Template | Examples |
 |------|-------|----------|----------|
