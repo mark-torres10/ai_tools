@@ -20,7 +20,7 @@ Cursor and Codex skills. Source of truth: `skills/` in this repo.
 | **implement-epic** | Implements an existing GitHub epic as a stacked PR (`gh stack`): one child issue per PR, manager spawns one orchestrator per child. Slash-only. |
 | **suggest-rules-additions** | At end of conversation, infers preferences from the exchange and suggests additions to `docs/RULES.md`. Slash-only. |
 | **review-security** | Instructs the agent to apply code-security (Semgrep) and security-best-practices (OpenAI). Requires both installed. Slash-only. |
-| **write-pr-description** | Type-specific PR bodies for experiments, features, bugs, or default (guide/template/examples under `types/`). Slash-only. Single source of truth for PR descriptions. |
+| **write-pr-description** | Type-specific PR bodies for experiments, features, bugs, or default (guide/template/examples under `types/`). Large features use a User journeys section. UI screenshots are hosted off the PR branch. Slash-only. Single source of truth for PR descriptions. |
 | **write-docstring** | Writes Python function, class, or module docstrings (numpy-style) via routed guides. Slash-only. |
 | **write-changelog** | Writes terse CHANGELOG entries for shipped PRs. Slash-only. |
 | **implement-plan-and-open-pr** | One plan as one PR. Uses `implement-from-spec` for coding, then verify, `write-docstring`, `write-pr-description`, `write-changelog`, post-PR review, return the URL. Slash-only. |

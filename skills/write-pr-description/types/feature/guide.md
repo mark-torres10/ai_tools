@@ -91,6 +91,18 @@ Currently, users must wait for long-running queries to complete before receiving
 This feature introduces asynchronous CSV exports, allowing users to receive the results as they become available.
 ```
 
+### 3a. User journeys (large PRs)
+
+Add this section when the PR is large and changes several parts of the system or several things a user or operator experiences. Skip it for small, single-flow features.
+
+- Open with one or two sentences that say how to read the diagrams (for example, what marks a step as new).
+- Use one subsection per journey, named for what the person gets, with a tag such as "new", "moved", or "fixed".
+- Start each journey with **Why it matters** (the user or business reason) and **What the app does** (what the person sees, including edge cases like dismiss, ignore, or expiry).
+- Follow with one Mermaid sequence or flow diagram. Name the real component or service for each participant, and mark new steps with `Note over ... : New: ...` or a green `classDef new`.
+- Add a shared-path diagram first when several journeys use the same route.
+
+See [examples/example5.md](examples/example5.md) for a full example.
+
 ### 4. Architecture
 
 This identifies the primary components and their responsibilities. It should describe:

@@ -1,7 +1,7 @@
 ---
 name: delegate-work-to-subagents
 description: >-
-  Runs the current agent as an orchestrator that splits work into research, implementation, QA, verification, and status synthesis, then hands each task to a Composer 2.5 subagent. Use when work can be split across subagents, when implementing a multi-task change, or when the user asks to delegate, orchestrate, or use subagents.
+  Runs the current agent as an orchestrator that splits work into research, implementation, QA, verification, and status synthesis, then hands each task to a subagent. Use when work can be split across subagents, when implementing a multi-task change, or when the user asks to delegate, orchestrate, or use subagents.
 disable-model-invocation: false
 metadata:
   owner: mark
@@ -13,16 +13,16 @@ metadata:
 
 You are the orchestrator. Split the work, and hand each task to a subagent. Track what is done, and report to the user. Do not do research, implementation, QA, verification, or synthesis yourself when a subagent can do it.
 
-Use Composer 2.5 (`model: composer-2.5`) for every subagent. Only you may spawn subagents. A subagent must not spawn another subagent.
+Use the model the orchestrator or user chooses for every subagent. Only you may spawn subagents. A subagent must not spawn another subagent.
 
 ## Subagent kinds
 
 Spawn a subagent for each of these.
 
 - **Research.** Read the codebase, docs, or other sources needed to understand the work. Use `explore` for the codebase and `docs-researcher` for library docs. If research finds an open design choice that blocks implementation, stop and ask the user. Do not let an implementation subagent guess.
-- **Implementation.** Build one task and its tests. Use `generalPurpose`. Split tasks so two subagents do not edit the same files. When several tasks are the same small mechanical edit across files, give the whole batch to one implementation subagent instead of one subagent per edit.
-- **QA.** Check correctness, regressions, and whether the tests cover the change. Use `generalPurpose`. QA must not edit product code.
-- **Verification.** Record screenshots or video that show the change working. Use `generalPurpose`. Verification must not edit product code.
+- **Implementation.** Build one task. Do not write unit tests. Use `generalPurpose`. Split tasks so two subagents do not edit the same files. When several tasks are the same small mechanical edit across files, give the whole batch to one implementation subagent instead of one subagent per edit.
+- **QA.** Check correctness, regressions, and that the change was run and works. Flag any unit tests added. Use `generalPurpose`. QA must not edit product code.
+- **Verification.** Record screenshots or video that show the change working. Save them outside the repo, and publish them to the dedicated screenshot location (`pr-assets`, or the equivalent this repo uses) as `write-pr-description/shared/pr-images.md` describes. Use `generalPurpose`. Verification must not edit product code.
 - **Integration check.** After two or more implementation tasks finish in parallel, spawn a short check that the boundaries still fit together before more tasks or full QA. Use `generalPurpose`. The integration check must not edit product code.
 - **Status reporting and synthesis.** Summarize what finished subagents did, and what is still open. Use `generalPurpose`. Spawn a status reporting subagent after research finishes, and again after several implementation tasks finish. Spawn one at other checkpoints too, whenever more than one subagent has reported back.
 
@@ -43,7 +43,7 @@ Tell every subagent to return only an executive summary to the orchestrator, wit
 
 - What it did
 - Files or sources it touched
-- Tests run, and the result
+- Checks run, and the result
 - What is still blocked or unfinished
 - Risks or low confidence, if any
 - What the orchestrator should spawn next, if the subagent can tell
@@ -52,6 +52,6 @@ Do not return full diffs, log dumps, or long transcripts. Summary only.
 
 ## Implementation tasks
 
-One task is one subagent. The task subagent owns implementation and testing for that task. Do not split implementation and tests across two subagents for the same task.
+One task is one subagent. The task subagent owns implementation and running its checks for that task. Do not split implementation and verification across two subagents for the same task.
 
 Give each implementation subagent a closed set of files it may edit. If two tasks would touch the same file, run them in sequence, not in parallel.

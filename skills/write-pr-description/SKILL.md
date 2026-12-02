@@ -23,14 +23,17 @@ Draft a PR description. This skill is the single source of truth for PR bodies�
 2. **Read** that type's `guide.md` (required).
 3. **Read** `template.md` when present (scaffold).
 4. **Read** [shared/summary-view.md](shared/summary-view.md) and [shared/merge-danger.md](shared/merge-danger.md) (required).
-5. **Skim** 1–2 examples only if the shape or tone is unclear.
-6. **Draft** from the diff / plan / experiment outputs. Omit empty or N/A sections.
-7. **Return** the description as markdown ready to paste into the PR.
+5. **Read** [shared/pr-images.md](shared/pr-images.md) when the change has UI (required for UI PRs).
+6. **Skim** 1–2 examples only if the shape or tone is unclear.
+   For a large feature PR with several parts or user-facing flows, read [types/feature/examples/example5.md](types/feature/examples/example5.md). It is the model for a **User journeys** section: one subsection per journey, each with "Why it matters", "What the app does", and a sequence or flow diagram that marks what the PR adds.
+7. **Draft** from the diff / plan / experiment outputs. Omit empty or N/A sections.
+8. **Return** the description as markdown ready to paste into the PR.
 
 ## Shared rules
 
 - Summary prose stays as the type guide defines it (for default: **Problem** / **Purpose** and **Solution**). Put the summary visual **under** that prose (under **Solution** for default). See [shared/summary-view.md](shared/summary-view.md).
 - **Merge Danger** is required on every type. End every description with it. See [shared/merge-danger.md](shared/merge-danger.md).
+- Screenshots live in the PR description only. Host them on a dedicated screenshot location in the repo (a long-lived `pr-assets` branch, or the equivalent this repo already uses). Never commit images to the PR branch. See [shared/pr-images.md](shared/pr-images.md).
 - Do not repeat the same picture in a later diagram (Architecture, Flow, Fix). The summary slot gets the smaller view; later sections keep the fuller diagram only when they answer a different question.
 - Summary and Purpose may be a bit fuller (for default: Problem / Purpose); keep every other section terse.
 - Terse, professional, present tense. Short sentences. No filler. Minimal bolding. Executive-style McKinsey-style direct communication.

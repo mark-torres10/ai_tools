@@ -91,11 +91,11 @@ Expected: status panel appears inline, transitions to `completed`, and shows a w
 
 ### Before
 
-![Before: query results page without inline export status](screenshots/export-status-before.png)
+![Before: query results page without inline export status](https://github.com/acme/app/blob/3f9c2ab41d7e0b65a8c1f2d9e4b7a0c3d5e6f718/export-status/before-results.png?raw=true)
 
 ### After
 
-![After: query results page with inline export status panel and download link](screenshots/export-status-after.png)
+![After: query results page with inline export status panel and download link](https://github.com/acme/app/blob/3f9c2ab41d7e0b65a8c1f2d9e4b7a0c3d5e6f718/export-status/after-results.png?raw=true)
 
 ## Merge Danger
 
