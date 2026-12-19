@@ -22,7 +22,7 @@ You manage the build of an approved proposal. Split it into steps. Delegate each
 2. Prefix every commit of a step with `[Step n]: `, e.g., `[Step 2]: Add the invitation route`.
 3. After the first draft of each step, run the reviews that the project's workflow docs require, and the project's code-review skill. Run them locally. Do not post them on the PR.
 4. Make review fixes as later commits. Do not rewrite the step's commit.
-5. Work on staging first. Verify the change works on staging, and take screenshots of anything visible. Where Terraform or cloud access is needed, follow the project's staging deployment and access instructions.
+5. Work on staging first when the project has a staging environment. Verify the change works on staging, and take screenshots of anything visible. Where Terraform or cloud access is needed, follow the project's staging deployment and access instructions. If the project has no staging environment, verify locally and state that gap in the step report.
 6. Delegate aggressively. Use a stronger, more capable model for detail-heavy subagents and a faster, lighter model for simple ones. If the orchestrator or user names a model, use that model.
 7. Skip `/create-implementation-plan`. Work from the approved proposal.
 8. After each commit, report to the user. Summarize the state before and after the step.
