@@ -12,6 +12,7 @@ Cursor and Codex skills. Source of truth: `skills/` in this repo.
 | **review-persona** | Review current work using a persona from `agents/personas/`. Slash-only. |
 | **review-rules** | Review current work against `agents/task_instructions/rules/`. Slash-only. |
 | **review-for-simplicity** | Review plans, proposals, and diffs for unnecessary complexity, premature abstraction, and unverified assumptions. Slash-only. |
+| **refine-minimal-implementation** | Given a proposal or implemented code, propose the smallest change that still covers the intended flow. Cuts extra tables, endpoints, and interfaces unless they hold a behavior nothing existing can hold. Agent can auto-apply. |
 | **comprehensive-writing-cleanup** | Full prose cleanup: `/plain-writing`, `/anti-slop-writing`, `/humanizer-writing`, Addy Osmani clear writing principles, then `conventions/vocabulary.md`. Slash-only. |
 | **explain-as-python** | Explain non-Python code (e.g. TypeScript) through a Python lens—concepts first, then translation. Agent can auto-apply. |
 | **create-implementation-plan** | Draft-then-confirm implementation plans (`plan.md` router + `steps/`), then expand step details via `implement-from-spec`. Examples under `skills/create-implementation-plan/examples/`. Agent can auto-apply. |
